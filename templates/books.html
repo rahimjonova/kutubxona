@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Kitoblar{% endblock %}
+{% block content %}
+<div class="head"><h1>{{ 'Kitoblar fondi' if current_role=='admin' else 'Katalog' }}</h1>
+{% if current_role=='admin' %}<a class="btn primary" href="{{ url_for('book_new') }}">+ Yangi kitob</a>{% endif %}</div>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Nomi, muallifi, turkumi yoki ISBN bo'yicha qidirish..."><button class="btn">Qidirish</button></form>
+{% if q %}<p class="muted">“{{ q }}” bo'yicha {{ books|length }} ta natija</p>{% endif %}
+<table>
+<tr><th>Nomi</th><th>Muallif</th><th>Yil</th><th>Turkum</th><th>Mavjud</th>{% if current_role=='admin' %}<th></th>{% endif %}</tr>
+{% for b in books %}
+<tr><td><b>{{ b.title }}</b><br><small class="muted">{{ b.isbn }}</small></td><td>{{ b.author }}</td><td>{{ b.year or '' }}</td><td>{{ b.category }}</td>
+<td><span class="tag {{ 'ok' if b.available else 'bad' }}">{{ b.available }} / {{ b.total_copies }}</span></td>
+{% if current_role=='admin' %}<td class="actions">
+  {% if b.available %}<a class="btn sm primary" href="{{ url_for('loan_new', book=b.id) }}">Berish</a>{% endif %}
+  <a class="btn sm" href="{{ url_for('book_edit', book_id=b.id) }}">Tahrirlash</a>
+  <form method="post" action="{{ url_for('book_delete', book_id=b.id) }}" onsubmit="return confirm('O\'chirilsinmi?')"><button class="btn sm danger">×</button></form>
+</td>{% endif %}</tr>
+{% else %}<tr><td colspan="6" class="muted">Hech narsa topilmadi</td></tr>{% endfor %}
+</table>
+{% endblock %}

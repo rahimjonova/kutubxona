@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Kitob{% endblock %}
+{% block content %}
+<h1>{{ 'Kitobni tahrirlash' if edit else 'Yangi kitob qo\'shish' }}</h1>
+<form method="post" class="card form">
+  <label>Kitob nomi *<input name="title" value="{{ book.title if book else '' }}" required></label>
+  <label>Muallif *<input name="author" value="{{ book.author if book else '' }}" required></label>
+  <div class="grid2">
+    <label>Nashr yili<input name="year" type="number" value="{{ book.year if book and book.year else '' }}"></label>
+    <label>Nusxalar soni *<input name="total_copies" type="number" min="0" value="{{ book.total_copies if book else 1 }}" required></label>
+    <label>Turkum<input name="category" list="cats" value="{{ book.category if book else '' }}"></label>
+    <label>ISBN<input name="isbn" value="{{ book.isbn if book else '' }}"></label>
+  </div>
+  <datalist id="cats"><option>Badiiy adabiyot<option>Dasturlash<option>Dasturiy injiniring<option>Axborot tizimlari</datalist>
+  <div class="row"><button class="btn primary">Saqlash</button><a class="btn" href="{{ url_for('books') }}">Bekor qilish</a></div>
+</form>
+{% endblock %}

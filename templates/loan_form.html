@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Kitob berish{% endblock %}
+{% block content %}
+<h1>Kitob berish</h1>
+<form method="post" class="card form">
+  <label>Talaba *<select name="student_id" required><option value="">— tanlang —</option>
+    {% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.group_name }}, {{ s.card_number }})</option>{% endfor %}</select></label>
+  <label>Kitob * <small class="muted">(faqat bo'sh nusxasi borlari)</small><select name="book_id" required><option value="">— tanlang —</option>
+    {% for b in books %}<option value="{{ b.id }}" {{ 'selected' if pre_book==b.id }}>{{ b.title }} — {{ b.author }} [{{ b.available }} ta]</option>{% endfor %}</select></label>
+  <label>Muddat (kun)<input name="days" type="number" min="1" max="60" value="{{ days }}"></label>
+  <p class="hint">Qoidalar: bir talabada bir vaqtda ko'pi bilan 3 ta kitob; muddati o'tgan kitobi bor talabaga yangi kitob berilmaydi; kechikkan har bir kun uchun 1 000 so'm jarima.</p>
+  <div class="row"><button class="btn primary">Berish</button><a class="btn" href="{{ url_for('loans') }}">Bekor qilish</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% for l in loans %}
+<tr class="{{ 'late' if l.overdue }}">
+{% for c in cols %}
+  {% if c=='title' %}<td><b>{{ l.title }}</b></td>
+  {% elif c=='student' %}<td>{{ l.full_name }} <small class="muted">{{ l.group_name }}</small></td>
+  {% elif c=='issued' %}<td>{{ l.issued_on }}</td>
+  {% elif c=='due' %}<td>{{ l.due_on }}</td>
+  {% elif c=='status' %}<td>{% if l.returned_on %}<span class="tag ok">qaytarilgan {{ l.returned_on }}</span>{% elif l.overdue %}<span class="tag bad">{{ l.days_late }} kun kechikdi</span>{% else %}<span class="tag">o'qilmoqda</span>{% endif %}</td>
+  {% elif c=='fine' %}<td>{{ l.fine|som if l.fine else '—' }}</td>
+  {% elif c=='act' %}<td>{% if not l.returned_on %}<form method="post" action="{{ url_for('loan_return', loan_id=l.id) }}"><button class="btn sm primary">Qaytarish</button></form>{% endif %}</td>
+  {% endif %}
+{% endfor %}
+</tr>
+{% else %}<tr><td colspan="{{ cols|length }}" class="muted">Yozuvlar yo'q</td></tr>{% endfor %}

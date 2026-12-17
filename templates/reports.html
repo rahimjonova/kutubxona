@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Hisobotlar{% endblock %}
+{% block content %}
+<h1>Hisobotlar</h1>
+<div class="stats">
+  <div class="stat"><b>{{ total }}</b><span>jami berishlar</span></div>
+  <div class="stat"><b>{{ returned }}</b><span>qaytarilgan</span></div>
+  <div class="stat"><b>{{ on_time_pct }}%</b><span>o'z vaqtida qaytarilgan</span></div>
+  <div class="stat"><b>{{ fines|som }}</b><span>hisoblangan jarima</span></div>
+</div>
+<div class="grid2">
+<div class="card"><h2>Eng ko'p o'qilgan kitoblar</h2>
+<table><tr><th>#</th><th>Kitob</th><th>Marta</th></tr>{% for r in top_books %}<tr><td>{{ loop.index }}</td><td>{{ r.title }}<br><small class="muted">{{ r.author }}</small></td><td><b>{{ r.n }}</b></td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Eng faol kitobxonlar</h2>
+<table><tr><th>#</th><th>Talaba</th><th>Kitob</th></tr>{% for r in top_students %}<tr><td>{{ loop.index }}</td><td>{{ r.full_name }} <small class="muted">{{ r.group_name }}</small></td><td><b>{{ r.n }}</b></td></tr>{% endfor %}</table></div>
+</div>
+<div class="card"><h2>Turkumlar bo'yicha talab</h2>
+{% for r in by_cat %}<div class="bar"><span>{{ r.category }}</span><div><i style="width:{{ (100*r.n/mx)|round }}%"></i></div><b>{{ r.n }}</b></div>{% endfor %}
+</div>
+{% endblock %}

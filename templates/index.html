@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}Bosh sahifa{% endblock %}
+{% block content %}
+<h1>Bosh sahifa</h1>
+<div class="stats">
+  <div class="stat"><b>{{ stats.titles }}</b><span>kitob nomi</span><small>{{ stats.books }} ta nusxa</small></div>
+  <div class="stat"><b>{{ stats.students }}</b><span>talaba</span><small>ro'yxatda</small></div>
+  <div class="stat"><b>{{ stats.active }}</b><span>kitob qo'lda</span><small>faol berishlar</small></div>
+  <div class="stat {{ 'warn' if stats.overdue }}"><b>{{ stats.overdue }}</b><span>muddati o'tgan</span><small><a href="{{ url_for('loans', f='overdue') }}">ko'rish →</a></small></div>
+</div>
+<div class="row">
+  <a class="btn primary" href="{{ url_for('loan_new') }}">+ Kitob berish</a>
+  <a class="btn" href="{{ url_for('book_new') }}">+ Yangi kitob</a>
+  <a class="btn" href="{{ url_for('student_new') }}">+ Yangi talaba</a>
+</div>
+<h2>So'nggi amallar</h2>
+<table>
+<tr><th>Kitob</th><th>Talaba</th><th>Berilgan</th><th>Muddat</th><th>Holat</th></tr>
+{% for l in recent %}
+<tr><td>{{ l.title }}</td><td>{{ l.full_name }}</td><td>{{ l.issued_on }}</td><td>{{ l.due_on }}</td>
+<td>{% if l.returned_on %}<span class="tag ok">qaytarilgan</span>{% elif l.due_on < today.isoformat() %}<span class="tag bad">muddati o'tgan</span>{% else %}<span class="tag">o'qilmoqda</span>{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

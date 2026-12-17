@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Berish / qaytarish{% endblock %}
+{% block content %}
+<div class="head"><h1>Kitob berish va qaytarish</h1><a class="btn primary" href="{{ url_for('loan_new') }}">+ Kitob berish</a></div>
+<div class="tabs">
+  <a class="{{ 'on' if f=='active' }}" href="?f=active">Faol</a>
+  <a class="{{ 'on' if f=='overdue' }}" href="?f=overdue">Muddati o'tgan</a>
+  <a class="{{ 'on' if f=='all' }}" href="?f=all">Barchasi</a>
+</div>
+<table>
+<tr><th>Kitob</th><th>Talaba</th><th>Berilgan</th><th>Qaytarish muddati</th><th>Holat</th><th>Jarima</th><th></th></tr>
+{% set cols = ['title','student','issued','due','status','fine','act'] %}{% include '_loan_rows.html' %}
+</table>
+{% endblock %}

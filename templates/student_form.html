@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Yangi talaba{% endblock %}
+{% block content %}
+<h1>Talabani ro'yxatga olish</h1>
+<form method="post" class="card form">
+  <label>F.I.Sh. *<input name="full_name" value="{{ s.full_name or '' }}" required></label>
+  <div class="grid2">
+    <label>Guruh *<input name="group_name" value="{{ s.group_name or '' }}" required></label>
+    <label>Kutubxona kartochkasi raqami *<input name="card_number" value="{{ s.card_number or '' }}" placeholder="KT-1009" required></label>
+  </div>
+  <label>Telefon<input name="phone" value="{{ s.phone or '' }}" placeholder="+998 __ ___ __ __"></label>
+  <div class="row"><button class="btn primary">Saqlash</button><a class="btn" href="{{ url_for('students') }}">Bekor qilish</a></div>
+</form>
+{% endblock %}

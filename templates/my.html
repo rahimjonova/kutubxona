@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Mening kitoblarim{% endblock %}
+{% block content %}
+<h1>Mening kitoblarim</h1>
+{% set active = loans|selectattr('returned_on','none')|list %}
+<div class="stats">
+  <div class="stat"><b>{{ active|length }} / {{ limit }}</b><span>qo'limdagi kitoblar</span></div>
+  <div class="stat {{ 'warn' if active|selectattr('overdue')|list }}"><b>{{ active|selectattr('overdue')|list|length }}</b><span>muddati o'tgan</span></div>
+  <div class="stat"><b>{{ loans|length }}</b><span>jami o'qilgan</span></div>
+</div>
+<table><tr><th>Kitob</th><th>Berilgan</th><th>Qaytarish muddati</th><th>Holat</th><th>Jarima</th></tr>
+{% set cols = ['title','issued','due','status','fine'] %}{% include '_loan_rows.html' %}</table>
+<p class="hint">Kechiktirilgan har bir kun uchun {{ fine_per_day|som }} jarima hisoblanadi.</p>
+{% endblock %}

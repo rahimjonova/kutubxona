@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}{{ s.full_name }}{% endblock %}
+{% block content %}
+<h1>{{ s.full_name }}</h1>
+<p class="muted">Guruh: {{ s.group_name }} · Kartochka: {{ s.card_number }} · Tel: {{ s.phone }} · Ro'yxatga olingan: {{ s.created_at }}</p>
+<h2>Kitoblar tarixi</h2>
+<table><tr><th>Kitob</th><th>Berilgan</th><th>Muddat</th><th>Holat</th><th>Jarima</th><th></th></tr>
+{% set cols = ['title','issued','due','status','fine','act'] %}{% include '_loan_rows.html' %}</table>
+{% endblock %}

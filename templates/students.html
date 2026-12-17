@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Talabalar{% endblock %}
+{% block content %}
+<div class="head"><h1>Talabalar (kitobxonlar)</h1><a class="btn primary" href="{{ url_for('student_new') }}">+ Yangi talaba</a></div>
+<form class="search"><input name="q" value="{{ q }}" placeholder="F.I.Sh., guruh yoki kartochka raqami..."><button class="btn">Qidirish</button></form>
+<table>
+<tr><th>F.I.Sh.</th><th>Guruh</th><th>Kartochka</th><th>Telefon</th><th>Qo'lidagi kitoblar</th></tr>
+{% for s in students %}
+<tr><td><a href="{{ url_for('student_detail', sid=s.id) }}"><b>{{ s.full_name }}</b></a></td><td>{{ s.group_name }}</td><td>{{ s.card_number }}</td><td>{{ s.phone }}</td>
+<td><span class="tag {{ 'bad' if s.active>=3 }}">{{ s.active }} / 3</span></td></tr>
+{% endfor %}
+</table>
+{% endblock %}

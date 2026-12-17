@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Kutubxona{% endblock %} — Fakultet kutubxonasi AT</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if current_user %}
+<header class="top">
+  <div class="brand"><span class="logo">📚</span> Fakultet kutubxonasi <small>axborot tizimi</small></div>
+  <nav>
+    {% if current_role == 'admin' %}
+    <a href="{{ url_for('index') }}" class="{{ 'on' if request.endpoint=='index' }}">Bosh sahifa</a>
+    <a href="{{ url_for('books') }}" class="{{ 'on' if request.endpoint.startswith('book') }}">Kitoblar</a>
+    <a href="{{ url_for('students') }}" class="{{ 'on' if request.endpoint.startswith('student') }}">Talabalar</a>
+    <a href="{{ url_for('loans') }}" class="{{ 'on' if request.endpoint.startswith('loan') }}">Berish / qaytarish</a>
+    <a href="{{ url_for('reports') }}" class="{{ 'on' if request.endpoint=='reports' }}">Hisobotlar</a>
+    {% else %}
+    <a href="{{ url_for('my_loans') }}" class="{{ 'on' if request.endpoint=='my_loans' }}">Mening kitoblarim</a>
+    <a href="{{ url_for('books') }}" class="{{ 'on' if request.endpoint=='books' }}">Katalog</a>
+    {% endif %}
+  </nav>
+  <div class="user">{{ current_user }} · <a href="{{ url_for('logout') }}">Chiqish</a></div>
+</header>
+{% endif %}
+<main class="{{ 'wrap' if current_user else 'center' }}">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{% if current_user %}<footer>Sana: {{ today.strftime('%d.%m.%Y') }} · Waterfall modeli asosida ishlab chiqilgan · v1.0</footer>{% endif %}
+</body>
+</html>
