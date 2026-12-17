@@ -1,4 +1,8 @@
-# Fakultet kutubxonasi axborot tizimi (v1.0)
+# Fakultet kutubxonasi axborot tizimi
+
+**Loyiha holati:** v1.0 – asosiy funksiyalar tayyor
+
+🌐 Jonli tizim: https://rahimjonova.pythonanywhere.com  ·  📄 [CHANGELOG](CHANGELOG.md)
 
 "Waterfall modelining real loyihalardagi qo'llanilishi" mavzusidagi guruhli loyihaning amaliy mahsuloti.
 Tizim Waterfall modelining 6 bosqichi asosida ishlab chiqilgan: Talablar (SRS) → Loyihalash (SDD) →
@@ -39,14 +43,28 @@ Keyingi safar faqat `python app.py` (baza saqlanib qoladi). Bazani boshidan yara
 ## Testlar
 ```bash
 python -m pytest -v
+ruff check .
 ```
 20 ta avtomatik test (TC-01 … TC-20) SRS dagi funksional talablar va biznes qoidalarni tekshiradi.
 
-## Internetga joylashtirish (Render / PythonAnywhere)
-1. Loyihani GitHub ga yuklang.
-2. Render.com → New Web Service → repozitoriyni tanlang.
-3. Build command: `pip install -r requirements.txt gunicorn && python app.py --init`
-4. Start command: `gunicorn app:app`
+## Internetga joylashtirish (PythonAnywhere)
+Tizim https://rahimjonova.pythonanywhere.com manzilida ishlaydi. Yangi versiyani serverga chiqarish:
+```bash
+cd ~/kutubxona && git pull origin main
+```
+so'ng PythonAnywhere → **Web** → **Reload**.
+
+## Jamoaviy ishlash tartibi (Git Flow)
+| Tarmoq | Vazifasi |
+|---|---|
+| `main` | Ishlab chiqarishdagi (saytdagi) kod, faqat reliz va hotfix orqali o'zgaradi |
+| `develop` | Integratsiya tarmog'i, barcha feature'lar shu yerga PR orqali qo'shiladi |
+| `feature/KUT-N-qisqa-nom` | Yangi funksiya, `develop` dan chiqadi va unga qaytadi |
+| `release/X.Y.Z` | Reliz tayyorlash: versiya va CHANGELOG |
+| `hotfix/X.Y.Z` | Saytdagi shoshilinch tuzatish, `main` dan chiqib `main` va `develop` ga qaytadi |
+
+Commit xabarlari [Conventional Commits](https://www.conventionalcommits.org/) formatida: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
+Kod ko'rigi: [docs/code-review-checklist.md](docs/code-review-checklist.md).
 
 ## Loyiha tuzilmasi
 ```
@@ -55,6 +73,9 @@ schema.sql          – ma'lumotlar bazasi sxemasi (4 jadval)
 templates/          – HTML sahifalar (Jinja2)
 static/style.css    – interfeys uslublari
 tests/test_app.py   – avtomatik testlar
+CHANGELOG.md        – versiyalar tarixi
+docs/               – jamoa hujjatlari (kod ko'rigi nazorat ro'yxati)
+.github/            – PR shabloni va CI (GitHub Actions)
 ```
 
 ## Texnologiyalar

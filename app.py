@@ -16,8 +16,7 @@ import sys
 from datetime import date, timedelta
 from functools import wraps
 
-from flask import (Flask, abort, flash, g, redirect, render_template, request,
-                   session, url_for)
+from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -248,16 +247,16 @@ def create_app(test_config=None):
         s = db.execute("SELECT * FROM students WHERE id = ?", (sid,)).fetchone() or abort(404)
         loans = db.execute("""SELECT l.*, b.title, b.author FROM loans l JOIN books b ON b.id = l.book_id
                               WHERE l.student_id = ? ORDER BY l.id DESC""", (sid,)).fetchall()
-        return render_template("student_detail.html", s=s, loans=[_loan_view(l) for l in loans])
+        return render_template("student_detail.html", s=s, loans=[_loan_view(row) for row in loans])
 
     # ------------------------------------------------------ Berish / qaytarish
-    def _loan_view(l):
-        d = dict(l)
-        due = date.fromisoformat(l["due_on"])
-        end = date.fromisoformat(l["returned_on"]) if l["returned_on"] else today()
+    def _loan_view(row):
+        d = dict(row)
+        due = date.fromisoformat(row["due_on"])
+        end = date.fromisoformat(row["returned_on"]) if row["returned_on"] else today()
         d["days_late"] = max(0, (end - due).days)
         d["fine"] = d["days_late"] * FINE_PER_DAY
-        d["overdue"] = l["returned_on"] is None and d["days_late"] > 0
+        d["overdue"] = row["returned_on"] is None and d["days_late"] > 0
         return d
 
     app.loan_view = _loan_view
@@ -351,10 +350,10 @@ def create_app(test_config=None):
         by_cat = db.execute("""SELECT b.category, COUNT(l.id) AS n FROM loans l JOIN books b ON b.id = l.book_id
                                GROUP BY b.category ORDER BY n DESC""").fetchall()
         all_loans = [_loan_view(r) for r in db.execute("SELECT * FROM loans").fetchall()]
-        fines = sum(l["fine"] for l in all_loans)
+        fines = sum(x["fine"] for x in all_loans)
         total = len(all_loans)
-        returned = [l for l in all_loans if l["returned_on"]]
-        on_time = sum(1 for l in returned if l["days_late"] == 0)
+        returned = [x for x in all_loans if x["returned_on"]]
+        on_time = sum(1 for x in returned if x["days_late"] == 0)
         mx = max([r["n"] for r in by_cat] or [1])
         return render_template("reports.html", top_books=top_books, top_students=top_students, by_cat=by_cat, mx=mx,
                                fines=fines, total=total, returned=len(returned),
@@ -448,4 +447,4 @@ if __name__ == "__main__":
         init_db(app)
         print("Ma'lumotlar bazasi yaratildi. Login: admin / admin123, talaba: jasur / talaba123")
     if "--init" not in sys.argv or "--run" in sys.argv:
-        app.run(debug=False, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 5000)))
+        app.run(debug=False, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "5000")))
